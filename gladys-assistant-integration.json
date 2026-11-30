@@ -8,8 +8,8 @@
     "de": "Überwachen Sie Ihr TerraMaster-NAS lokal: Last, Temperaturen, Laufwerke, Volumes, Lüfter.",
     "es": "Supervise su NAS TerraMaster en local: carga, temperaturas, discos, volúmenes y ventilador."
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/prohand/gladys-terramaster-nas:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/prohand/gladys-terramaster-nas:1.1.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-terramaster-nas/main/cover.png",
   "categories": ["servers"],
@@ -213,19 +213,34 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Drive", "fr": "Disque", "de": "Laufwerk", "es": "Disco" }
+          "label": {
+            "en": "Drive",
+            "fr": "Disque",
+            "de": "Laufwerk",
+            "es": "Disco"
+          }
         }
       ],
       "variables": [
         {
           "key": "disk_name",
           "type": "string",
-          "label": { "en": "Drive", "fr": "Disque", "de": "Laufwerk", "es": "Disco" }
+          "label": {
+            "en": "Drive",
+            "fr": "Disque",
+            "de": "Laufwerk",
+            "es": "Disco"
+          }
         },
         {
           "key": "disk_model",
           "type": "string",
-          "label": { "en": "Model", "fr": "Modèle", "de": "Modell", "es": "Modelo" }
+          "label": {
+            "en": "Model",
+            "fr": "Modèle",
+            "de": "Modell",
+            "es": "Modelo"
+          }
         },
         {
           "key": "status_code",
@@ -258,14 +273,24 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Drive", "fr": "Disque", "de": "Laufwerk", "es": "Disco" }
+          "label": {
+            "en": "Drive",
+            "fr": "Disque",
+            "de": "Laufwerk",
+            "es": "Disco"
+          }
         }
       ],
       "variables": [
         {
           "key": "disk_name",
           "type": "string",
-          "label": { "en": "Drive", "fr": "Disque", "de": "Laufwerk", "es": "Disco" }
+          "label": {
+            "en": "Drive",
+            "fr": "Disque",
+            "de": "Laufwerk",
+            "es": "Disco"
+          }
         },
         {
           "key": "temperature",
@@ -308,14 +333,24 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Volume", "fr": "Volume", "de": "Volume", "es": "Volumen" }
+          "label": {
+            "en": "Volume",
+            "fr": "Volume",
+            "de": "Volume",
+            "es": "Volumen"
+          }
         }
       ],
       "variables": [
         {
           "key": "volume_name",
           "type": "string",
-          "label": { "en": "Volume", "fr": "Volume", "de": "Volume", "es": "Volumen" }
+          "label": {
+            "en": "Volume",
+            "fr": "Volume",
+            "de": "Volume",
+            "es": "Volumen"
+          }
         },
         {
           "key": "usage",
@@ -358,7 +393,12 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "NAS", "fr": "NAS", "de": "NAS", "es": "NAS" }
+          "label": {
+            "en": "NAS",
+            "fr": "NAS",
+            "de": "NAS",
+            "es": "NAS"
+          }
         }
       ],
       "variables": [
@@ -403,7 +443,12 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "NAS", "fr": "NAS", "de": "NAS", "es": "NAS" }
+          "label": {
+            "en": "NAS",
+            "fr": "NAS",
+            "de": "NAS",
+            "es": "NAS"
+          }
         }
       ],
       "variables": [
@@ -450,7 +495,12 @@
         {
           "key": "mode",
           "type": "select",
-          "label": { "en": "Mode", "fr": "Mode", "de": "Modus", "es": "Modo" },
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          },
           "required": true,
           "default": "auto",
           "options": [
@@ -465,11 +515,21 @@
             },
             {
               "value": "low",
-              "label": { "en": "Low", "fr": "Bas", "de": "Niedrig", "es": "Bajo" }
+              "label": {
+                "en": "Low",
+                "fr": "Bas",
+                "de": "Niedrig",
+                "es": "Bajo"
+              }
             },
             {
               "value": "medium",
-              "label": { "en": "Medium", "fr": "Moyen", "de": "Mittel", "es": "Medio" }
+              "label": {
+                "en": "Medium",
+                "fr": "Moyen",
+                "de": "Mittel",
+                "es": "Medio"
+              }
             },
             {
               "value": "full",
