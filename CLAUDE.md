@@ -32,15 +32,17 @@ pushing.
 
 ```
 index.js                          SDK wiring only: handlers registered before connect()
-src/devices/index.js              registry of the device blueprints + dispatch helpers
-src/devices/<type>.js             one device type per file (buildDevice, onPoll, onSetValue...)
+src/tos/                          local TOS 6/7 web API: crypto envelope, client, payload parsing
+src/monitor.js                    refresh loop: states, devices, events, overheating protection
+src/events.js                     scene triggers fired on the transitions between two reads
+src/devices/index.js              registry: devices and states built from a NAS snapshot
+src/devices/<type>.js             one device type per file (nas, disk, volume)
 src/scenes.js                     scene action handlers (manifest `scene_actions`)
 src/widgets.js                    dashboard widget handlers (manifest `widgets`)
 src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + normalization
-src/weather.js                    example driver (Open-Meteo)
 gladys-assistant-integration.json manifest: name, config_schema, actions, image...
 docs/en.md, docs/fr.md            user documentation, re-hosted by Gladys (mandatory)
-test/                             node --test, against the SDK's fake Gladys (integration-sdk/testing)
+test/                             node --test, against the SDK's fake Gladys and a fake TOS server
 .github/scripts/release.mjs       release helpers (manifest bump, changelog), tested in test/
 ```
 

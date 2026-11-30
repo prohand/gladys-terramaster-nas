@@ -22,10 +22,20 @@ Include, when you can:
 The fix ships as a new version of the integration, and the advisory is published
 once users can update.
 
+## How the integration handles your NAS credentials
+
+The TOS user and password are stored by Gladys in the integration configuration
+and only sent to the NAS address you configure, on your local network. The
+password travels RSA-encrypted, like in the TOS web interface, and is never
+written to the logs. The TOS web interface runs over plain HTTP on port 8181:
+keep the NAS on a trusted network, and prefer a dedicated non-administrator TOS
+account if you do not need to change the fan mode from Gladys.
+
 ## Scope
 
 In scope: the code of this repository and the Docker image it publishes.
 
 Out of scope: Gladys Assistant itself (report to
 [GladysAssistant/Gladys](https://github.com/GladysAssistant/Gladys/security)) and
-the third-party services and APIs this integration talks to.
+the third-party services and APIs this integration talks to, including the
+TerraMaster TOS firmware (report to TerraMaster).

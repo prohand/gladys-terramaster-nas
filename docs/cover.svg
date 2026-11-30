@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="534" viewBox="0 0 800 534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d1f24"/>
+      <stop offset="1" stop-color="#2c2f36"/>
+    </linearGradient>
+    <linearGradient id="case" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3d45"/>
+      <stop offset="1" stop-color="#25272d"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- orange accent band -->
+  <rect x="0" y="0" width="800" height="10" fill="#f39200"/>
+  <circle cx="690" cy="430" r="190" fill="#f39200" opacity="0.08"/>
+  <circle cx="110" cy="80" r="120" fill="#f39200" opacity="0.06"/>
+
+  <!-- NAS enclosure: four drive bays -->
+  <g transform="translate(70 120)">
+    <rect x="0" y="0" width="300" height="300" rx="26" fill="url(#case)" stroke="#4a4e58" stroke-width="3"/>
+    <rect x="24" y="24" width="252" height="30" rx="8" fill="#17181c"/>
+    <circle cx="44" cy="39" r="6" fill="#4cd964"/>
+    <circle cx="66" cy="39" r="6" fill="#f39200"/>
+    <rect x="200" y="33" width="60" height="12" rx="6" fill="#2f3239"/>
+
+    <g fill="#17181c" stroke="#50545e" stroke-width="2">
+      <rect x="24" y="72" width="252" height="46" rx="8"/>
+      <rect x="24" y="128" width="252" height="46" rx="8"/>
+      <rect x="24" y="184" width="252" height="46" rx="8"/>
+      <rect x="24" y="240" width="252" height="46" rx="8"/>
+    </g>
+    <g fill="#f39200">
+      <rect x="40" y="90" width="120" height="10" rx="5"/>
+      <rect x="40" y="146" width="120" height="10" rx="5"/>
+      <rect x="40" y="202" width="120" height="10" rx="5"/>
+      <rect x="40" y="258" width="120" height="10" rx="5"/>
+    </g>
+    <g fill="#4cd964">
+      <circle cx="252" cy="95" r="7"/>
+      <circle cx="252" cy="151" r="7"/>
+      <circle cx="252" cy="207" r="7"/>
+      <circle cx="252" cy="263" r="7"/>
+    </g>
+  </g>
+
+  <!-- monitoring curve -->
+  <polyline points="70,500 120,482 170,492 220,466 270,477 320,450 370,460"
+            fill="none" stroke="#f39200" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- title -->
+  <text x="410" y="225" font-family="Helvetica, Arial, sans-serif" font-size="56" font-weight="700" fill="#ffffff">TerraMaster</text>
+  <text x="410" y="305" font-family="Helvetica, Arial, sans-serif" font-size="72" font-weight="700" fill="#f39200">NAS</text>
+  <text x="412" y="360" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#c9ccd3">for Gladys Assistant</text>
+  <text x="412" y="398" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#8c909a">Drives · Volumes · Temperatures · Fan</text>
+</svg>

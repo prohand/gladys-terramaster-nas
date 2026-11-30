@@ -1,12 +1,12 @@
 # TerraMaster NAS
 
-NAS TerraMaster
+Monitor a TerraMaster NAS (TOS 6/7) from Gladys, on the local network: CPU and memory load, temperatures, fan speed and mode, drive health and volume usage, with scene triggers, scene actions and a dashboard widget. A port of the Home Assistant "TerraMaster NAS" integration.
 
-_Intégration TerraMaster NAS pour Gladys Assistant._
+_Surveillez votre NAS TerraMaster depuis Gladys, en local._
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
-> Status: in development. Follow the progress in the [issues](https://github.com/prohand/gladys-terramaster-nas/issues).
+> TOS has no public API: the integration speaks the protocol of the TOS web interface (`http://<nas>:8181/v2/...`), as reverse-engineered by the Home Assistant integration. A firmware update may change it.
 
 ## Install
 

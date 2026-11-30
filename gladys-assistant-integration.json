@@ -3,177 +3,605 @@
   "type": "device",
   "name": "TerraMaster NAS",
   "description": {
-    "en": "NAS TerraMaster",
-    "fr": "Intégration TerraMaster NAS pour Gladys Assistant.",
-    "de": "TerraMaster NAS-Integration für Gladys Assistant.",
-    "es": "Integración de TerraMaster NAS para Gladys Assistant."
+    "en": "Monitor your TerraMaster NAS locally: load, temperatures, drives, volumes and fan.",
+    "fr": "Surveillez votre NAS TerraMaster en local : charge, températures, disques, volumes, ventilateur.",
+    "de": "Überwachen Sie Ihr TerraMaster-NAS lokal: Last, Temperaturen, Laufwerke, Volumes, Lüfter.",
+    "es": "Supervise su NAS TerraMaster en local: carga, temperaturas, discos, volúmenes y ventilador."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/prohand/gladys-terramaster-nas:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-terramaster-nas/main/cover.png",
   "categories": ["servers"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Connect your NAS",
+        "fr": "Connecter votre NAS",
+        "de": "NAS verbinden",
+        "es": "Conectar su NAS"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "The integration reads your TerraMaster NAS (TOS 6 or 7) over the home network, through its web interface: no cloud, no TerraMaster account. Enter the address you use to open TOS in a browser and a TOS account. Any account reads the sensors; changing the fan mode needs an administrator.",
+        "fr": "L'intégration lit votre NAS TerraMaster (TOS 6 ou 7) sur le réseau de la maison, via son interface web : pas de cloud, pas de compte TerraMaster. Indiquez l'adresse qui ouvre TOS dans un navigateur et un compte TOS. Tout compte lit les capteurs ; changer le mode du ventilateur demande un administrateur.",
+        "de": "Die Integration liest Ihr TerraMaster-NAS (TOS 6 oder 7) im Heimnetz über seine Weboberfläche: keine Cloud, kein TerraMaster-Konto. Geben Sie die Adresse ein, mit der Sie TOS im Browser öffnen, und ein TOS-Konto. Jedes Konto liest die Sensoren; den Lüftermodus ändert nur ein Administrator.",
+        "es": "La integración lee su NAS TerraMaster (TOS 6 o 7) en la red de casa, a través de su interfaz web: sin nube ni cuenta TerraMaster. Indique la dirección con la que abre TOS en un navegador y una cuenta TOS. Cualquier cuenta lee los sensores; cambiar el modo del ventilador requiere un administrador."
+      }
     },
     {
-      "key": "latitude",
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "NAS address",
+        "fr": "Adresse du NAS",
+        "de": "NAS-Adresse",
+        "es": "Dirección del NAS"
+      },
+      "description": {
+        "en": "IP address or host name of the NAS on your network.",
+        "fr": "Adresse IP ou nom d'hôte du NAS sur votre réseau.",
+        "de": "IP-Adresse oder Hostname des NAS in Ihrem Netzwerk.",
+        "es": "Dirección IP o nombre de host del NAS en su red."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
+    },
+    {
+      "key": "port",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Port of the TOS interface",
+        "fr": "Port de l'interface TOS",
+        "de": "Port der TOS-Oberfläche",
+        "es": "Puerto de la interfaz TOS"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "HTTP port of the TOS web interface (8181 by default).",
+        "fr": "Port HTTP de l'interface web TOS (8181 par défaut).",
+        "de": "HTTP-Port der TOS-Weboberfläche (standardmäßig 8181).",
+        "es": "Puerto HTTP de la interfaz web TOS (8181 por defecto)."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 8181,
+      "min": 1,
+      "max": 65535
+    },
+    {
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "TOS user",
+        "fr": "Utilisateur TOS",
+        "de": "TOS-Benutzer",
+        "es": "Usuario TOS"
+      },
+      "placeholder": {
+        "en": "e.g. admin",
+        "fr": "ex. admin",
+        "de": "z. B. admin",
+        "es": "p. ej. admin"
+      },
+      "required": true
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the NAS is read, in seconds (30 minimum).",
+        "fr": "Fréquence de lecture du NAS, en secondes (30 minimum).",
+        "de": "Wie oft das NAS gelesen wird, in Sekunden (mindestens 30).",
+        "es": "Frecuencia de lectura del NAS, en segundos (30 como mínimo)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
+      "default": 60,
+      "min": 30,
       "max": 3600
+    },
+    {
+      "key": "overheat_protection",
+      "type": "boolean",
+      "label": {
+        "en": "Overheating protection",
+        "fr": "Protection contre la surchauffe",
+        "de": "Überhitzungsschutz",
+        "es": "Protección contra el sobrecalentamiento"
+      },
+      "description": {
+        "en": "Put the fan back to automatic when the hottest drive reaches the threshold below.",
+        "fr": "Remet le ventilateur en automatique quand le disque le plus chaud atteint le seuil ci-dessous.",
+        "de": "Schaltet den Lüfter auf Automatik zurück, wenn das heißeste Laufwerk die Schwelle erreicht.",
+        "es": "Vuelve a poner el ventilador en automático cuando el disco más caliente alcanza el umbral."
+      },
+      "required": false,
+      "default": true
+    },
+    {
+      "key": "overheat_celsius",
+      "type": "number",
+      "label": {
+        "en": "Drive overheating threshold (°C)",
+        "fr": "Seuil de surchauffe des disques (°C)",
+        "de": "Überhitzungsschwelle der Laufwerke (°C)",
+        "es": "Umbral de sobrecalentamiento de discos (°C)"
+      },
+      "description": {
+        "en": "Used by the overheating protection and the \"Drive overheating\" scene trigger.",
+        "fr": "Utilisé par la protection contre la surchauffe et le déclencheur « Disque en surchauffe ».",
+        "de": "Für den Überhitzungsschutz und den Szenen-Auslöser „Laufwerk überhitzt“.",
+        "es": "Lo usan la protección contra el sobrecalentamiento y el disparador «Disco sobrecalentado»."
+      },
+      "required": false,
+      "default": 55,
+      "min": 35,
+      "max": 70
+    },
+    {
+      "key": "volume_alert_percent",
+      "type": "number",
+      "label": {
+        "en": "Volume almost full at (%)",
+        "fr": "Volume presque plein à (%)",
+        "de": "Volume fast voll ab (%)",
+        "es": "Volumen casi lleno a partir de (%)"
+      },
+      "description": {
+        "en": "Usage that fires the \"Volume almost full\" scene trigger.",
+        "fr": "Taux d'occupation qui déclenche « Volume presque plein ».",
+        "de": "Belegung, die den Auslöser „Volume fast voll“ auslöst.",
+        "es": "Ocupación que activa el disparador «Volumen casi lleno»."
+      },
+      "required": false,
+      "default": 90,
+      "min": 50,
+      "max": 99
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "disk_problem",
+      "label": {
+        "en": "Drive problem",
+        "fr": "Problème de disque",
+        "de": "Laufwerksproblem",
+        "es": "Problema de disco"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "TOS reports a problem on a drive that was healthy.",
+        "fr": "TOS signale un problème sur un disque qui était sain.",
+        "de": "TOS meldet ein Problem an einem zuvor fehlerfreien Laufwerk.",
+        "es": "TOS indica un problema en un disco que estaba sano."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": { "en": "Drive", "fr": "Disque", "de": "Laufwerk", "es": "Disco" }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "disk_name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": { "en": "Drive", "fr": "Disque", "de": "Laufwerk", "es": "Disco" }
+        },
+        {
+          "key": "disk_model",
+          "type": "string",
+          "label": { "en": "Model", "fr": "Modèle", "de": "Modell", "es": "Modelo" }
+        },
+        {
+          "key": "status_code",
+          "type": "number",
+          "label": {
+            "en": "TOS status code",
+            "fr": "Code d'état TOS",
+            "de": "TOS-Statuscode",
+            "es": "Código de estado TOS"
+          }
+        }
+      ]
+    },
+    {
+      "key": "disk_overheating",
+      "label": {
+        "en": "Drive overheating",
+        "fr": "Disque en surchauffe",
+        "de": "Laufwerk überhitzt",
+        "es": "Disco sobrecalentado"
+      },
+      "description": {
+        "en": "A drive reaches the overheating threshold of the configuration.",
+        "fr": "Un disque atteint le seuil de surchauffe de la configuration.",
+        "de": "Ein Laufwerk erreicht die konfigurierte Überhitzungsschwelle.",
+        "es": "Un disco alcanza el umbral de sobrecalentamiento configurado."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "Drive", "fr": "Disque", "de": "Laufwerk", "es": "Disco" }
+        }
+      ],
+      "variables": [
+        {
+          "key": "disk_name",
+          "type": "string",
+          "label": { "en": "Drive", "fr": "Disque", "de": "Laufwerk", "es": "Disco" }
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature (°C)",
+            "fr": "Température (°C)",
+            "de": "Temperatur (°C)",
+            "es": "Temperatura (°C)"
+          }
+        },
+        {
+          "key": "threshold",
+          "type": "number",
+          "label": {
+            "en": "Threshold (°C)",
+            "fr": "Seuil (°C)",
+            "de": "Schwelle (°C)",
+            "es": "Umbral (°C)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "volume_almost_full",
+      "label": {
+        "en": "Volume almost full",
+        "fr": "Volume presque plein",
+        "de": "Volume fast voll",
+        "es": "Volumen casi lleno"
+      },
+      "description": {
+        "en": "A volume goes over the usage threshold of the configuration.",
+        "fr": "Un volume dépasse le taux d'occupation de la configuration.",
+        "de": "Ein Volume überschreitet die konfigurierte Belegungsschwelle.",
+        "es": "Un volumen supera el umbral de ocupación configurado."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "Volume", "fr": "Volume", "de": "Volume", "es": "Volumen" }
+        }
+      ],
+      "variables": [
+        {
+          "key": "volume_name",
+          "type": "string",
+          "label": { "en": "Volume", "fr": "Volume", "de": "Volume", "es": "Volumen" }
+        },
+        {
+          "key": "usage",
+          "type": "number",
+          "label": {
+            "en": "Usage (%)",
+            "fr": "Occupation (%)",
+            "de": "Belegung (%)",
+            "es": "Ocupación (%)"
+          }
+        },
+        {
+          "key": "free_gb",
+          "type": "number",
+          "label": {
+            "en": "Free space (GB)",
+            "fr": "Espace libre (Go)",
+            "de": "Freier Speicher (GB)",
+            "es": "Espacio libre (GB)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "nas_offline",
+      "label": {
+        "en": "NAS unreachable",
+        "fr": "NAS injoignable",
+        "de": "NAS nicht erreichbar",
+        "es": "NAS inaccesible"
+      },
+      "description": {
+        "en": "The NAS stops answering (switched off, network down...).",
+        "fr": "Le NAS ne répond plus (éteint, réseau coupé...).",
+        "de": "Das NAS antwortet nicht mehr (ausgeschaltet, Netz weg...).",
+        "es": "El NAS deja de responder (apagado, red caída...)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "NAS", "fr": "NAS", "de": "NAS", "es": "NAS" }
+        }
+      ],
+      "variables": [
+        {
+          "key": "nas_name",
+          "type": "string",
+          "label": {
+            "en": "NAS name",
+            "fr": "Nom du NAS",
+            "de": "NAS-Name",
+            "es": "Nombre del NAS"
+          }
+        },
+        {
+          "key": "host",
+          "type": "string",
+          "label": {
+            "en": "NAS address",
+            "fr": "Adresse du NAS",
+            "de": "NAS-Adresse",
+            "es": "Dirección del NAS"
+          }
+        }
+      ]
+    },
+    {
+      "key": "nas_online",
+      "label": {
+        "en": "NAS back online",
+        "fr": "NAS de nouveau joignable",
+        "de": "NAS wieder erreichbar",
+        "es": "NAS de nuevo accesible"
+      },
+      "description": {
+        "en": "The NAS answers again after being unreachable.",
+        "fr": "Le NAS répond de nouveau après avoir été injoignable.",
+        "de": "Das NAS antwortet wieder, nachdem es nicht erreichbar war.",
+        "es": "El NAS vuelve a responder tras estar inaccesible."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "NAS", "fr": "NAS", "de": "NAS", "es": "NAS" }
+        }
+      ],
+      "variables": [
+        {
+          "key": "nas_name",
+          "type": "string",
+          "label": {
+            "en": "NAS name",
+            "fr": "Nom du NAS",
+            "de": "NAS-Name",
+            "es": "Nombre del NAS"
+          }
+        },
+        {
+          "key": "host",
+          "type": "string",
+          "label": {
+            "en": "NAS address",
+            "fr": "Adresse du NAS",
+            "de": "NAS-Adresse",
+            "es": "Dirección del NAS"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "set_fan_mode",
+      "label": {
+        "en": "Set the NAS fan mode",
+        "fr": "Régler le ventilateur du NAS",
+        "de": "Lüftermodus des NAS setzen",
+        "es": "Ajustar el ventilador del NAS"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Automatic, low, medium or full speed. Needs a TOS administrator account.",
+        "fr": "Automatique, bas, moyen ou pleine vitesse. Demande un compte administrateur TOS.",
+        "de": "Automatisch, niedrig, mittel oder volle Leistung. Erfordert ein TOS-Administratorkonto.",
+        "es": "Automático, bajo, medio o máxima. Requiere una cuenta de administrador TOS."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
-          "key": "device",
+          "key": "mode",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "label": { "en": "Mode", "fr": "Mode", "de": "Modus", "es": "Modo" },
+          "required": true,
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": {
+                "en": "Automatic",
+                "fr": "Automatique",
+                "de": "Automatisch",
+                "es": "Automático"
+              }
+            },
+            {
+              "value": "low",
+              "label": { "en": "Low", "fr": "Bas", "de": "Niedrig", "es": "Bajo" }
+            },
+            {
+              "value": "medium",
+              "label": { "en": "Medium", "fr": "Moyen", "de": "Mittel", "es": "Medio" }
+            },
+            {
+              "value": "full",
+              "label": {
+                "en": "Full speed",
+                "fr": "Pleine vitesse",
+                "de": "Volle Leistung",
+                "es": "Máxima"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "fan_mode",
+          "type": "string",
+          "label": {
+            "en": "Fan mode",
+            "fr": "Mode du ventilateur",
+            "de": "Lüftermodus",
+            "es": "Modo del ventilador"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_nas",
+      "label": {
+        "en": "Read the NAS now",
+        "fr": "Lire le NAS maintenant",
+        "de": "NAS jetzt lesen",
+        "es": "Leer el NAS ahora"
+      },
+      "description": {
+        "en": "Refresh every value of the NAS and give a summary to the next actions.",
+        "fr": "Rafraîchit toutes les valeurs du NAS et en donne un résumé aux actions suivantes.",
+        "de": "Aktualisiert alle Werte des NAS und gibt eine Übersicht an die nächsten Aktionen.",
+        "es": "Actualiza todos los valores del NAS y pasa un resumen a las acciones siguientes."
+      },
+      "timeout_seconds": 60,
+      "outputs": [
+        {
+          "key": "reachable",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "NAS reachable",
+            "fr": "NAS joignable",
+            "de": "NAS erreichbar",
+            "es": "NAS accesible"
+          }
+        },
+        {
+          "key": "unhealthy_disks",
+          "type": "number",
+          "label": {
+            "en": "Drives with a problem",
+            "fr": "Disques en défaut",
+            "de": "Fehlerhafte Laufwerke",
+            "es": "Discos con fallo"
+          }
+        },
+        {
+          "key": "cpu_usage",
+          "type": "number",
+          "label": {
+            "en": "CPU usage (%)",
+            "fr": "Charge CPU (%)",
+            "de": "CPU-Last (%)",
+            "es": "Uso de CPU (%)"
+          }
+        },
+        {
+          "key": "memory_usage",
+          "type": "number",
+          "label": {
+            "en": "Memory usage (%)",
+            "fr": "Mémoire utilisée (%)",
+            "de": "Speicherauslastung (%)",
+            "es": "Uso de memoria (%)"
+          }
+        },
+        {
+          "key": "max_disk_temperature",
+          "type": "number",
+          "label": {
+            "en": "Hottest drive (°C)",
+            "fr": "Disque le plus chaud (°C)",
+            "de": "Heißestes Laufwerk (°C)",
+            "es": "Disco más caliente (°C)"
+          }
+        },
+        {
+          "key": "max_volume_usage",
+          "type": "number",
+          "label": {
+            "en": "Fullest volume (%)",
+            "fr": "Volume le plus plein (%)",
+            "de": "Vollstes Volume (%)",
+            "es": "Volumen más lleno (%)"
+          }
+        },
+        {
+          "key": "fan_mode",
+          "type": "string",
+          "label": {
+            "en": "Fan mode",
+            "fr": "Mode du ventilateur",
+            "de": "Lüftermodus",
+            "es": "Modo del ventilador"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "nas_status",
+      "label": {
+        "en": "TerraMaster NAS",
+        "fr": "NAS TerraMaster",
+        "de": "TerraMaster-NAS",
+        "es": "NAS TerraMaster"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Load, temperatures, drives, volumes and fan of the NAS, with refresh and fan buttons.",
+        "fr": "Charge, températures, disques, volumes et ventilateur du NAS, avec boutons d'action.",
+        "de": "Last, Temperaturen, Laufwerke, Volumes und Lüfter des NAS, mit Aktionsknöpfen.",
+        "es": "Carga, temperaturas, discos, volúmenes y ventilador del NAS, con botones de acción."
+      },
+      "icon": "hard-drive",
+      "action_timeout_seconds": 30
     }
   ]
 }
