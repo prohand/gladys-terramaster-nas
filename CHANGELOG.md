@@ -10,6 +10,10 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-22
+
+- Maintenance release, no functional change.
+
 ## [1.1.0] - 2026-11-30
 
 ### Added
@@ -32,5 +36,6 @@ the notes of the version's GitHub Release.
 
 - The example devices, weather provider and demo widget of the template.
 
-[Unreleased]: https://github.com/prohand/gladys-terramaster-nas/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/prohand/gladys-terramaster-nas/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/prohand/gladys-terramaster-nas/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/prohand/gladys-terramaster-nas/releases/tag/v1.1.0
